@@ -1,36 +1,39 @@
 [quill]
 id = "devproject"
 name = "DevProject"
-version = "1.1.1"
-summary = "Your software projects: the repository, notes, a board, and the .env secrets on every machine."
+version = "2.0.0"
+summary = "Your software projects: the repository, its tasks, and its secrets as a table of names by environment, written as .env files on every machine."
 category = "developer"
 icon = "code"
 publisher = "Cloudmorrow"
 license = "AGPL-3.0-or-later"
 features = [
-  "A project per repository: its git URL, its notes, its secrets",
-  "`cm devproject init` in a folder makes it a project and reads every .env file into its vault",
-  "`cm devproject update` pulls the code and writes the .env files back; `clone` does it on a new machine",
-  "One environment per file: .env.prod is prod, .env is local, and each is written back to the file it came from",
-  "A board per project: To Do, Doing, Done",
-  "The same on the phone, the web app and the terminal: import and export .env files there too",
+  "A project per repository: its git URL, its notes, its tasks and its secrets, all on the project's own page",
+  "Secrets as a table: the names down, the environments across (development, production, test), a cell to tap for each value",
+  "A new secret is asked for its value and ticked into one environment or several at once",
+  "Import and export .env files: .env is development, .env.production is production, .env.test is test",
+  "The commands to do the same in a terminal are on the project's page, to copy",
+  "`cm devproject init` in a folder makes it a project; `update` pulls the code and writes the .env files; `clone` does it on a new machine",
+  "A board of the tasks of every project of yours: To Do, Doing, Done",
+  "The same on the phone, the web app and the terminal",
 ]
 
 [uses]
 datamodels = ["project", "secret"]
 
 # A project is Cloudmorrow's own: these are what a developer's needs besides.
+# `vault` is where the project's secrets are kept: written once, from its
+# name, and never shown or asked about. A project is its own place for them.
 [[extends]]
 model = "project"
 [extends.fields]
 repo = { kind = "url", label = "Repository", description = "Where its code is: the git URL it is cloned from" }
-vault = { kind = "string", indexed = true, label = "Vault", description = "The vault its secrets are kept in; its name when empty" }
-env_files = { kind = "json", label = "Env files", description = "Which .env file each environment was read from" }
+vault = { kind = "string", indexed = true, label = "Secrets", description = "Where its secrets are kept: written once from its name, never asked about" }
 
-# The projects. Binding `vault` (and `repo`, `env_files`) makes the list one
-# of projects: `cm devproject init`, `update`, `clone` and `secrets` on the
-# command line, the same keys in the terminal, and the environments on a
-# project's sheet in the web app.
+# The projects. Binding `vault` makes the list one of projects: each has
+# its tasks and its table of secrets on its page, `cm devproject init`,
+# `update`, `clone` and `secrets` on the command line, and the same keys in
+# the terminal.
 [[screens]]
 id = "projects"
 icon = "folder"
@@ -41,37 +44,23 @@ title = "name"
 subtitle = "devproject.repo"
 vault = "devproject.vault"
 repo = "devproject.repo"
-env_files = "devproject.env_files"
-fields = ["name", "devproject.repo", "status", "description", "devproject.vault"]
+fields = ["name", "devproject.repo", "status", "description"]
 
-# A board per project.
+# The tasks of every project of yours, each saying which project it is on.
+# A project's own are listed on its page.
 [[screens]]
 id = "board"
 icon = "list-lines"
 kit = "board"
 label = "Board"
 model = "devproject.card"
-group = "project"
 lane = "lane"
 title = "title"
+subtitle = "project"
 body = "body"
 done = "done"
 
-# The secrets, by project (a vault) and environment, hidden until asked for.
-# A list of secrets gets Import .env and Export .env on every surface.
-[[screens]]
-id = "secrets"
-icon = "key"
-kit = "list"
-label = "Project secrets"
-model = "secret"
-title = "key"
-subtitle = "value"
-group = "vault"
-subgroup = "environment"
-fields = ["key", "value", "vault", "environment"]
-
-# The vaults are the core's, but Secrets is how a server says it has them:
+# The secrets are the core's, but Secrets is how a server says it has them:
 # installing DevProject installs Secrets first.
 [requires]
 quills = ["secrets"]

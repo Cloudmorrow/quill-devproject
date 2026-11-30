@@ -1,8 +1,8 @@
 [datamodel]
 id = "devproject.card"
-version = 1
-label = "Card"
-description = "One thing to do on a project's board."
+version = 2
+label = "Task"
+description = "One thing to do on a project."
 scopes = ["personal"]
 title = "title"
 ordered_within = ["project", "lane"]
