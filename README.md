@@ -4,10 +4,11 @@ A Quill for [Cloudmorrow](https://github.com/Cloudmorrow/cloudmorrow): your
 software projects, each with its git repository, its notes, its tasks and
 its secrets, on every machine you work on.
 
-There is one list, **Projects**, and everything a project has is on its own
-page: its status and repository, who can see it, its tasks, its secrets and
-its history. **Board** beside it is the tasks of every project of yours
-together, To Do, Doing and Done.
+There is one list, **Projects**. A project's page is what you work with:
+its name, what it is about, its repository, its tasks and its secrets. The
+gear in the page's corner is the project's **Settings**: its status and
+dates, who can see it, its history, and deleting it. **Board** beside the
+list is the tasks of every project of yours together, To Do, Doing and Done.
 
 ## Secrets
 
@@ -78,7 +79,7 @@ cm devproject secrets set API_KEY abc123 -e development,production
 | | |
 | --- | --- |
 | Datamodels | extends the foundational `project` with `devproject.repo` and `devproject.vault` (where its secrets are kept, never shown); introduces `devproject.card` (a task); uses `secret` |
-| Screens | Projects (a list of projects: its tasks and secrets on each one's page), Board (the tasks of every project) |
+| Screens | Projects (a list of projects: its tasks and secrets on each one's page, the rest behind its gear), Board (the tasks of every project) |
 | Requires | the Secrets Quill |
 | Jobs, datasets, services, webhooks, APIs | none |
 
