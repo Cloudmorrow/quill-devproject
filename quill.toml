@@ -1,14 +1,15 @@
 [quill]
 id = "devproject"
 name = "DevProject"
-version = "2.0.0"
+version = "2.1.0"
 summary = "Your software projects: the repository, its tasks, and its secrets as a table of names by environment, written as .env files on every machine."
 category = "developer"
 icon = "code"
 publisher = "Cloudmorrow"
 license = "AGPL-3.0-or-later"
 features = [
-  "A project per repository: its git URL, its notes, its tasks and its secrets, all on the project's own page",
+  "A project's page is what you work with: its name, what it is about, its repository, its tasks and its secrets",
+  "Status, dates, who can see it, history and deleting it are the project's settings, behind the gear",
   "Secrets as a table: the names down, the environments across (development, production, test), a cell to tap for each value",
   "A new secret is asked for its value and ticked into one environment or several at once",
   "Import and export .env files: .env is development, .env.production is production, .env.test is test",
@@ -30,7 +31,9 @@ model = "project"
 repo = { kind = "url", label = "Repository", description = "Where its code is: the git URL it is cloned from" }
 vault = { kind = "string", indexed = true, label = "Secrets", description = "Where its secrets are kept: written once from its name, never asked about" }
 
-# The projects. Binding `vault` makes the list one of projects: each has
+# The projects. `fields` is what is on a project's page; what it leaves out
+# (status, starts, ends) is the project's settings, behind the gear.
+# Binding `vault` makes the list one of projects: each has
 # its tasks and its table of secrets on its page, `cm devproject init`,
 # `update`, `clone` and `secrets` on the command line, and the same keys in
 # the terminal.
@@ -44,7 +47,7 @@ title = "name"
 subtitle = "devproject.repo"
 vault = "devproject.vault"
 repo = "devproject.repo"
-fields = ["name", "devproject.repo", "status", "description"]
+fields = ["name", "devproject.repo", "description"]
 
 # The tasks of every project of yours, each saying which project it is on.
 # A project's own are listed on its page.

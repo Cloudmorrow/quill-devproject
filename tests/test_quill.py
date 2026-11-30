@@ -33,6 +33,8 @@ def test_there_is_one_list_and_one_board_and_nobody_is_asked_about_a_vault():
     # Bound, so each project has secrets of its own; not among the fields its page asks for.
     assert screens["projects"]["vault"] == "devproject.vault"
     assert "devproject.vault" not in screens["projects"]["fields"]
+    # The page is the name, the repository and what it is about; status and dates are its settings.
+    assert screens["projects"]["fields"] == ["name", "devproject.repo", "description"]
     # The board is every project's tasks, each saying which project it is on.
     assert "group" not in screens["board"] and screens["board"]["subtitle"] == "project"
 
