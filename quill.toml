@@ -1,21 +1,22 @@
 [quill]
 id = "devproject"
 name = "DevProject"
-version = "2.1.0"
+version = "2.2.0"
 summary = "Your software projects: the repository, its tasks, and its secrets as a table of names by environment, written as .env files on every machine."
 category = "developer"
 icon = "code"
 publisher = "Cloudmorrow"
 license = "AGPL-3.0-or-later"
 features = [
-  "A project's page is what you work with: its name, what it is about, its repository, its tasks and its secrets",
+  "A project's page is what you work with: its name, what it is about, its repository, its board and its secrets",
+  "A project's board: its tasks in To Do, Doing and Done, a plus on each lane to add one, ticked or dragged along",
   "Status, dates, who can see it, history and deleting it are the project's settings, behind the gear",
   "Secrets as a table: the names down, the environments across (development, production, test), a cell to tap for each value",
   "A new secret is asked for its value and ticked into one environment or several at once",
   "Import and export .env files: .env is development, .env.production is production, .env.test is test",
   "The commands to do the same in a terminal are on the project's page, to copy",
   "`cm devproject init` in a folder makes it a project; `update` pulls the code and writes the .env files; `clone` does it on a new machine",
-  "A board of the tasks of every project of yours: To Do, Doing, Done",
+  "Board: the tasks of every project of yours together, To Do, Doing, Done",
   "The same on the phone, the web app and the terminal",
 ]
 
@@ -34,7 +35,7 @@ vault = { kind = "string", indexed = true, label = "Secrets", description = "Whe
 # The projects. `fields` is what is on a project's page; what it leaves out
 # (status, starts, ends) is the project's settings, behind the gear.
 # Binding `vault` makes the list one of projects: each has
-# its tasks and its table of secrets on its page, `cm devproject init`,
+# its board of tasks and its table of secrets on its page, `cm devproject init`,
 # `update`, `clone` and `secrets` on the command line, and the same keys in
 # the terminal.
 [[screens]]
@@ -50,7 +51,7 @@ repo = "devproject.repo"
 fields = ["name", "devproject.repo", "description"]
 
 # The tasks of every project of yours, each saying which project it is on.
-# A project's own are listed on its page.
+# A project's page has the same board, with its own tasks only.
 [[screens]]
 id = "board"
 icon = "list-lines"

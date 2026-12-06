@@ -1,7 +1,7 @@
 """DevProject's tests: the manifest, against the real record store and gate.
 
 DevProject has no code: its projects and its board are kit screens, and a
-project's tasks and table of secrets on its page are the kit's.
+project's board and table of secrets on its page are the kit's.
 What a list of projects does on a machine (`cm devproject init`, `update`,
 `clone`, `secrets`) is Cloudmorrow's, and tested there.
 """
